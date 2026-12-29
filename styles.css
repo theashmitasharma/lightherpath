@@ -189,3 +189,19 @@ a.tile:hover { color: var(--ink); box-shadow: 0 0 0 2px var(--plum) inset; }
 .photo.tall { aspect-ratio: 4 / 5; }
 .split > .photo.tall { flex: 0 1 440px; }
 .photo.mono::after { font-family: var(--serif); font-size: 88px; color: var(--plum); }
+
+/* Logo + growth line */
+.logo { display: inline-flex; align-items: center; gap: 12px; }
+.logo img { width: 44px; height: 44px; }
+.growth { text-align: center; margin-top: 32px; font-size: 19px; color: var(--muted); }
+.growth b { color: var(--plum); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: s; }
+.steps li { background: var(--paper); border-radius: 20px; padding: 28px; counter-increment: s; }
+.alt .steps li { background: var(--cream); }
+.steps li::before { content: counter(s); display: block; font-family: var(--serif); font-size: 40px; color: var(--plum); margin-bottom: 8px; }
+.steps h3 { font-size: 22px; margin-bottom: 6px; }
+.steps p { font-size: 17px; color: var(--muted); }
+.tiers { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.tier { border-radius: 20px; padding: 28px; text-align: center; background: var(--paper); border: 2px solid var(--line); }
+.tier .h-md { margin-bottom: 4px; }
+.tier .h-md { font-family: var(--serif); }
