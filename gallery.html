@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Gallery | Light Her Path</title>
+<meta name="description" content="Photos from our visits to Andh Kanya Prakash Gruh in Ahmedabad, India, and from our fundraisers.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Light Her Path">
+<meta property="og:title" content="Photo Gallery | Light Her Path">
+<meta property="og:description" content="Photos from our visits to Andh Kanya Prakash Gruh in Ahmedabad, India, and from our fundraisers.">
+<meta property="og:image" content="https://light-her-path.org/images/share.jpg">
+<meta property="og:url" content="https://light-her-path.org/gallery.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png" alt="" width="44" height="44">Light Her Path</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="team.html">Our Team</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="chapters.html">Chapters</a>
+      <a href="reach.html">Our Reach</a>
+      <a href="news.html">News</a>
+      <a class="btn" href="donate.html">Donate</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Photo gallery</p>
+      <h1 class="h-xl">Moments from the school and our fundraisers.</h1>
+      <p class="lede">Our visits to Andh Kanya Prakash Gruh in Ahmedabad, and the booths and events that made them possible. Tap any photo to see it bigger.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">December 2026</p>
+        <h2 class="h-lg">Delivering our donations</h2>
+      </div>
+      <div class="gallery">
+        <button class="gallery-item wide" type="button"><img src="images/handoff.jpg" alt="Ashmita hugging a staff member at Andh Kanya Prakash Gruh on the day we delivered our donations" loading="lazy"><span class="gallery-cap">The day we delivered our donations</span></button>
+        <button class="gallery-item" type="button"><img src="images/founder.jpg" alt="Ashmita with a staff member in the Andh Kanya Prakash Gruh office" loading="lazy"><span class="gallery-cap">At the school office</span></button>
+        <button class="gallery-item wide" type="button"><img src="images/hero.jpg" alt="Students sitting at blue desks in a classroom at Andh Kanya Prakash Gruh" loading="lazy"><span class="gallery-cap">Visiting a classroom</span></button>
+        <button class="gallery-item" type="button"><img src="images/education.jpg" alt="Ashmita standing with a teacher in a classroom at Andh Kanya Prakash Gruh" loading="lazy"><span class="gallery-cap">With one of the teachers</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">2025</p>
+        <h2 class="h-lg">Our first visit</h2>
+      </div>
+      <div class="gallery">
+        <button class="gallery-item" type="button"><img src="images/campus.jpg" alt="Trees and a garden swing on the Andh Kanya Prakash Gruh campus" loading="lazy"><span class="gallery-cap">The campus gardens</span></button>
+        <button class="gallery-item wide" type="button"><img src="images/courtyard.jpg" alt="The courtyard at Andh Kanya Prakash Gruh, with a large tree and the school buildings behind it" loading="lazy"><span class="gallery-cap">The courtyard</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">August 2026</p>
+        <h2 class="h-lg">ICC Singing Star</h2>
+      </div>
+      <div class="gallery">
+        <button class="gallery-item" type="button"><img src="images/singing-star-booth.jpg" alt="Light Her Path volunteers at our fundraising booth at ICC Milpitas" loading="lazy"><span class="gallery-cap">Our booth at ICC Milpitas</span></button>
+        <button class="gallery-item" type="button"><img src="images/singing-star-food.jpg" alt="Light Her Path volunteers with trays of food for the Singing Star booth" loading="lazy"><span class="gallery-cap">Food we served to raise money</span></button>
+      </div>
+      <p class="muted gallery-more">More photos coming from our 2026 Sevathon booth.</p>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button class="lightbox-close" type="button" aria-label="Close">×</button>
+    <button class="lightbox-nav prev" type="button" aria-label="Previous photo">‹</button>
+    <figure><img id="lightbox-img" alt=""><figcaption id="lightbox-cap"></figcaption></figure>
+    <button class="lightbox-nav next" type="button" aria-label="Next photo">›</button>
+  </dialog>
+
+  <script>
+  (function () {
+    var items = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+    var box = document.getElementById('lightbox'), img = document.getElementById('lightbox-img'), cap = document.getElementById('lightbox-cap'), cur = 0;
+    if (!box.showModal) return;
+    function show(i) {
+      cur = (i + items.length) % items.length;
+      var src = items[cur].querySelector('img');
+      img.src = src.src; img.alt = src.alt; cap.textContent = items[cur].querySelector('.gallery-cap').textContent;
+    }
+    items.forEach(function (it, i) { it.addEventListener('click', function () { show(i); box.showModal(); }); });
+    box.querySelector('.lightbox-close').addEventListener('click', function () { box.close(); });
+    box.querySelector('.prev').addEventListener('click', function () { show(cur - 1); });
+    box.querySelector('.next').addEventListener('click', function () { show(cur + 1); });
+    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!box.open) return;
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
+  })();
+  </script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="col about">
+      <a class="logo" href="index.html">Light Her Path</a>
+      <p>A student-led 501(c)(3) nonprofit, fiscally sponsored by HCB, supporting Andh Kanya Prakash Gruh in Ahmedabad, India.</p>
+    </div>
+    <div class="col">
+      <span class="heading">Explore</span>
+      <a href="about.html">About</a>
+      <a href="team.html">Our Team</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="chapters.html">Chapters</a>
+      <a href="news.html">News</a>
+      <a href="gallery.html">Photo gallery</a>
+      <a href="braille.html">Your name in braille</a>
+    </div>
+    <div class="col">
+      <span class="heading">Follow us</span>
+      <a href="https://www.instagram.com/light_her_path/">Instagram</a>
+      <a href="https://www.tiktok.com/@light.her.path">TikTok</a>
+      <a href="https://www.linkedin.com/company/132254014/">LinkedIn</a>
+      <a href="https://linktr.ee/lightherpath">Linktree</a>
+      <a href="mailto:lightherpath21@gmail.com">lightherpath21@gmail.com</a>
+    </div>
+    <p class="legal">© 2026 Light Her Path. Fiscally sponsored by HCB, a 501(c)(3) nonprofit.</p>
+  </div>
+</footer>
+</body>
+</html>

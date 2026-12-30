@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write Your Name in Braille | Light Her Path</title>
+<meta name="description" content="Type your name and see it in braille, the way the girls at Andh Kanya Prakash Gruh read and write. Save it and share it.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Light Her Path">
+<meta property="og:title" content="Write Your Name in Braille | Light Her Path">
+<meta property="og:description" content="Type your name and see it in braille, the way the girls at Andh Kanya Prakash Gruh read and write. Save it and share it.">
+<meta property="og:image" content="https://light-her-path.org/images/share.jpg">
+<meta property="og:url" content="https://light-her-path.org/braille.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo.png" alt="" width="44" height="44">Light Her Path</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="team.html">Our Team</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="chapters.html">Chapters</a>
+      <a href="reach.html">Our Reach</a>
+      <a href="news.html">News</a>
+      <a class="btn" href="donate.html">Donate</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Try it</p>
+      <h1 class="h-xl">Write your name in braille.</h1>
+      <p class="lede">The girls at Andh Kanya Prakash Gruh learn to read and write in braille, starting in nursery. Type your name to see how they would read it.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap braille-tool">
+      <label class="braille-label" for="braille-input">Your name</label>
+      <input id="braille-input" class="braille-input" type="text" maxlength="20" value="Light Her Path" autocomplete="off" spellcheck="false">
+      <p class="muted braille-hint">Letters and numbers, up to 20 characters.</p>
+
+      <div class="braille-card" id="braille-card">
+        <div class="braille-cells" id="braille-cells" aria-hidden="true"></div>
+        <p class="braille-unicode" id="braille-unicode"></p>
+        <p class="sr-only" id="braille-sr" aria-live="polite"></p>
+      </div>
+
+      <div class="btn-row braille-actions">
+        <button class="btn" type="button" id="braille-save">Save as image</button>
+        <a class="btn outline" href="donate.html">Donate to AKPG</a>
+      </div>
+      <p class="muted">Share it on your story and tag <a href="https://www.instagram.com/light_her_path/">@light_her_path</a> 🩷</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap grid three">
+      <div class="card"><div class="card-body">
+        <h2 class="h-md">Six dots</h2>
+        <p>Every braille letter is made from a cell of up to six raised dots, in two columns of three. Readers feel the dots with their fingertips.</p>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <h2 class="h-md">Numbers</h2>
+        <p>Braille uses the same shapes for the numbers 1 to 0 as for the letters a to j. A number sign in front tells the reader it's a number.</p>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <h2 class="h-md">At AKPG</h2>
+        <p>The school teaches in braille from nursery through Class VII and has its own braille library. <a href="about.html">Learn about the school →</a></p>
+      </div></div>
+    </div>
+    <p class="wrap muted braille-note">This tool shows uncontracted (Grade 1) braille, letter by letter, and leaves out capital signs.</p>
+  </section>
+
+  <script>
+  (function () {
+    var DOTS = {a:[1],b:[1,2],c:[1,4],d:[1,4,5],e:[1,5],f:[1,2,4],g:[1,2,4,5],h:[1,2,5],i:[2,4],j:[2,4,5],
+      k:[1,3],l:[1,2,3],m:[1,3,4],n:[1,3,4,5],o:[1,3,5],p:[1,2,3,4],q:[1,2,3,4,5],r:[1,2,3,5],s:[2,3,4],t:[2,3,4,5],
+      u:[1,3,6],v:[1,2,3,6],w:[2,4,5,6],x:[1,3,4,6],y:[1,3,4,5,6],z:[1,3,5,6]};
+    var NUM = {'1':'a','2':'b','3':'c','4':'d','5':'e','6':'f','7':'g','8':'h','9':'i','0':'j'};
+    var NUMSIGN = [3,4,5,6];
+    var POS = {1:[0,0],2:[0,1],3:[0,2],4:[1,0],5:[1,1],6:[1,2]};
+    var input = document.getElementById('braille-input');
+
+    function toCells(text) {
+      var cells = [], inNum = false;
+      text.toLowerCase().split('').forEach(function (ch) {
+        if (NUM[ch]) {
+          if (!inNum) { cells.push({dots: NUMSIGN, label: '#'}); inNum = true; }
+          cells.push({dots: DOTS[NUM[ch]], label: ch});
+        } else if (DOTS[ch]) { inNum = false; cells.push({dots: DOTS[ch], label: ch}); }
+        else if (ch === ' ') { inNum = false; cells.push({dots: [], label: ' ', space: true}); }
+      });
+      return cells;
+    }
+    function uni(dots) { return String.fromCharCode(0x2800 + dots.reduce(function (s, d) { return s + (1 << (d - 1)); }, 0)); }
+    function cellSvg(c) {
+      var out = '<svg viewBox="0 0 40 62" class="braille-cell' + (c.space ? ' space' : '') + '">';
+      for (var d = 1; d <= 6; d++) {
+        var on = c.dots.indexOf(d) > -1, p = POS[d];
+        out += '<circle cx="' + (10 + p[0] * 20) + '" cy="' + (10 + p[1] * 20) + '" r="' + (on ? 7 : 4) + '" class="' + (on ? 'on' : 'off') + '"/>';
+      }
+      return out + '</svg>';
+    }
+    function render() {
+      var cells = toCells(input.value), wrap = document.getElementById('braille-cells');
+      wrap.innerHTML = cells.map(function (c) {
+        return '<span class="braille-cellwrap">' + cellSvg(c) + '<span class="braille-letter">' + (c.label === '#' ? 'num' : c.label.trim()) + '</span></span>';
+      }).join('');
+      document.getElementById('braille-unicode').textContent = cells.map(function (c) { return uni(c.dots); }).join('');
+      document.getElementById('braille-sr').textContent = input.value ? 'Showing "' + input.value + '" in braille, ' + cells.length + ' cells.' : '';
+    }
+    input.addEventListener('input', render);
+    render();
+
+    document.getElementById('braille-save').addEventListener('click', function () {
+      var cells = toCells(input.value);
+      if (!cells.length) return;
+      var cw = 56, gap = 10, pad = 64, perRow = Math.min(cells.length, 12), rows = Math.ceil(cells.length / 12);
+      var W = Math.max(720, pad * 2 + perRow * (cw + gap)), H = 300 + rows * 110;
+      var cv = document.createElement('canvas'); cv.width = W * 2; cv.height = H * 2;
+      var x = cv.getContext('2d'); x.scale(2, 2);
+      x.fillStyle = '#F4EDE3'; x.fillRect(0, 0, W, H);
+      x.fillStyle = '#8E4F56'; x.font = '600 15px "Nunito Sans", sans-serif'; x.textAlign = 'center';
+      x.fillText('MY NAME IN BRAILLE', W / 2, 56);
+      x.fillStyle = '#2A2A2A'; x.font = '40px "Playfair Display", Georgia, serif';
+      x.fillText(input.value.trim(), W / 2, 108);
+      cells.forEach(function (c, i) {
+        var r = Math.floor(i / 12), col = i % 12, n = Math.min(12, cells.length - r * 12);
+        var startX = (W - (n * (cw + gap) - gap)) / 2, cx = startX + col * (cw + gap), cy = 150 + r * 110;
+        for (var d = 1; d <= 6; d++) {
+          var on = c.dots.indexOf(d) > -1, p = POS[d];
+          x.beginPath(); x.arc(cx + 16 + p[0] * 24, cy + 12 + p[1] * 24, on ? 9 : 4, 0, Math.PI * 2);
+          x.fillStyle = on ? '#A9505F' : '#DCC8BC'; x.fill();
+        }
+      });
+      x.fillStyle = '#4F4643'; x.font = '15px "Nunito Sans", sans-serif';
+      x.fillText('This is how the girls at Andh Kanya Prakash Gruh read.', W / 2, H - 76);
+      x.fillStyle = '#8E4F56'; x.font = '600 16px "Nunito Sans", sans-serif';
+      x.fillText('Light Her Path  ·  light-her-path.org', W / 2, H - 44);
+      var a = document.createElement('a');
+      a.download = 'my-name-in-braille.png'; a.href = cv.toDataURL('image/png'); a.click();
+    });
+  })();
+  </script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="col about">
+      <a class="logo" href="index.html">Light Her Path</a>
+      <p>A student-led 501(c)(3) nonprofit, fiscally sponsored by HCB, supporting Andh Kanya Prakash Gruh in Ahmedabad, India.</p>
+    </div>
+    <div class="col">
+      <span class="heading">Explore</span>
+      <a href="about.html">About</a>
+      <a href="team.html">Our Team</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="chapters.html">Chapters</a>
+      <a href="news.html">News</a>
+      <a href="gallery.html">Photo gallery</a>
+      <a href="braille.html">Your name in braille</a>
+    </div>
+    <div class="col">
+      <span class="heading">Follow us</span>
+      <a href="https://www.instagram.com/light_her_path/">Instagram</a>
+      <a href="https://www.tiktok.com/@light.her.path">TikTok</a>
+      <a href="https://www.linkedin.com/company/132254014/">LinkedIn</a>
+      <a href="https://linktr.ee/lightherpath">Linktree</a>
+      <a href="mailto:lightherpath21@gmail.com">lightherpath21@gmail.com</a>
+    </div>
+    <p class="legal">© 2026 Light Her Path. Fiscally sponsored by HCB, a 501(c)(3) nonprofit.</p>
+  </div>
+</footer>
+</body>
+</html>
