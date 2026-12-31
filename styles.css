@@ -250,7 +250,7 @@ a.tile:hover { color: var(--ink); box-shadow: 0 0 0 2px var(--plum) inset; }
 .braille-unicode{font-size:30px;letter-spacing:4px;color:var(--plum);margin:18px 0 0;word-break:break-all}
 .braille-actions{margin-top:6px}
 .braille-note{margin-top:24px;font-size:15px}
-.braille-band{padding-top:0}
+.braille-band{padding-top:56px;padding-bottom:0}
 .braille-promo{display:flex;align-items:center;gap:28px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 32px;flex-wrap:wrap}
 .braille-promo .stack-sm{flex:1;min-width:220px}
 .braille-promo-dots{font-size:44px;letter-spacing:6px;color:var(--rose);line-height:1}
